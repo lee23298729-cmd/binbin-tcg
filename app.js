@@ -109,7 +109,7 @@ const pages = {
 async function hero() {
   const box = $('#hero'), btn = $('#rip'), got = $('#got'), tip = $('#tip');
   const deck = [['pikachu-red', '피카츄', 1], ['charizard', '리자몽', 1], ['giratina', '기라티나 V', 2], ['blastoise', '거북왕', 2], ['pikachu', '피카츄', 3], ['dark-charizard', '나쁜 리자몽', 2], ['eevee', '이브이', 3], ['zapdos', '썬더', 3], ['cyndaquil', '브케인', 4], ['flareon', '나쁜 부스터', 4]];
-  let n = 0, s; try { s = await (await import('./fx.js?v=1798195342559')).stage(box, { ring: deck.map(d => `art/${d[0]}.webp`) }); } catch { return; }
+  let n = 0, s; try { s = await (await import('./fx.js?v=1798195529277')).stage(box, { ring: deck.map(d => `art/${d[0]}.webp`) }); } catch { return; }
   if (!box.isConnected) return s.destroy();
   box.classList.add('live'); btn.hidden = false; const idle = () => { box.classList.remove('dark'); btn.textContent = '팩 뜯어 보기'; got.textContent = ''; tip.textContent = '팩을 옆으로 밀어도 뜯어져요'; }; idle();
   let busy = false; const next = async () => { if (busy) return; busy = true;
