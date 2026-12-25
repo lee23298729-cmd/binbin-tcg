@@ -108,13 +108,13 @@ const pages = {
 // 첫 화면의 맛보기 팩
 async function hero() {
   const box = $('#hero'), btn = $('#rip'), got = $('#got'), tip = $('#tip');
-  const deck = [['pikachu-red', '피카츄', 1], ['charizard', '리자몽', 1], ['giratina', '기라티나 V', 2], ['blastoise', '거북왕', 2], ['pikachu', '피카츄', 3], ['dark-charizard', '나쁜 리자몽', 2], ['eevee', '이브이', 3], ['zapdos', '썬더', 3], ['cyndaquil', '브케인', 4], ['flareon', '나쁜 부스터', 4]];
-  let n = 0, s; try { s = await (await import('./fx.js?v=1798196469162')).stage(box, { ring: deck.map(d => `art/${d[0]}.webp`), stars: [['charizard', '#ff7a2e'], ['pikachu-red', '#ffd23e'], ['giratina', '#b06bff'], ['blastoise', '#45b8ff']].map(([k, c]) => [`art/${k}.webp`, c]) }); } catch { return; }
+  const deck = [['pikachu-red', '피카츄', 1, 1], ['charizard', '리자몽', 1, 0], ['giratina', '기라티나 V', 2, 3], ['blastoise', '거북왕', 2, 2], ['pikachu', '피카츄', 3, 1], ['dark-charizard', '나쁜 리자몽', 2, 0], ['eevee', '이브이', 3, -1], ['zapdos', '썬더', 3, 1], ['cyndaquil', '브케인', 4, 0], ['flareon', '나쁜 부스터', 4, 0]];
+  let n = 0, s; try { s = await (await import('./fx.js?v=1798196832538')).stage(box, { ring: deck.map(d => `art/${d[0]}.webp`), stars: [['charizard', '#ff7a2e', 0], ['pikachu-red', '#ffd23e', 1], ['blastoise', '#45b8ff', 2], ['giratina', '#b06bff', 3]].map(([k, ...x]) => [`art/${k}.webp`, ...x]) }); } catch { return; }
   if (!box.isConnected) return s.destroy();
   box.classList.add('live'); btn.hidden = false; const idle = () => { box.classList.remove('dark'); btn.textContent = '팩 뜯어 보기'; got.textContent = ''; tip.textContent = '카드를 옆으로 밀면 돌아가요'; }; idle();
   let busy = false; const next = async () => { if (busy) return; busy = true;
     try { if (s.state === 'idle') await s.open();
-      else if (s.state === 'face') { const [k, name, tier] = deck[n < 2 ? n : Math.floor(Math.random() * deck.length)]; n++; btn.disabled = true; await s.flip(`art/${k}.webp`, tier); got.textContent = `${name}${(name.charCodeAt(name.length - 1) - 44032) % 28 > 0 ? '이' : '가'} 나왔어요`; btn.textContent = '한 번 더 뜯기'; tip.textContent = '화면으로만 보는 맛보기예요. 카드를 돌려 보세요.'; }
+      else if (s.state === 'face') { const [k, name, tier, mode] = deck[n < 2 ? n : Math.floor(Math.random() * deck.length)]; n++; btn.disabled = true; await s.flip(`art/${k}.webp`, tier, mode); got.textContent = `${name}${(name.charCodeAt(name.length - 1) - 44032) % 28 > 0 ? '이' : '가'} 나왔어요`; btn.textContent = '한 번 더 뜯기'; tip.textContent = '화면으로만 보는 맛보기예요. 카드를 돌려 보세요.'; }
       else if (s.state === 'show') { s.reset(); idle(); } } finally { busy = false; btn.disabled = false; } };
   s.onopen = () => { box.classList.add('dark'); tip.textContent = ''; btn.textContent = '카드 뒤집기'; }; btn.onclick = next; s.ontap = st => st !== 'show' && next();
 }
